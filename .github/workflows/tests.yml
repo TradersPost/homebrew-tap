@@ -1,0 +1,33 @@
+# Installs the formula from this tap and runs the binary it installs, on Linux and macOS, and audits it. Kept in the
+# TradersPost repository and published with each release.
+name: Tests
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  formula:
+    name: Formula on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@main
+      - uses: actions/checkout@v6
+      - name: Use this checkout as the tap
+        run: |
+          mkdir -p "$(brew --repository)/Library/Taps/traderspost"
+          ln -s "$GITHUB_WORKSPACE" "$(brew --repository)/Library/Taps/traderspost/homebrew-tap"
+      - run: brew audit --strict --formula traderspost/tap/tp
+      - run: brew install --formula traderspost/tap/tp
+      - run: tp --version
+      - run: brew test traderspost/tap/tp
