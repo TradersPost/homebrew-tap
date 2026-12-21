@@ -4,21 +4,21 @@ class Tp < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/TradersPost/traderspost-cli/releases/download/v0.1.0/tp_darwin_arm64.tar.gz"
-      sha256 "1907e82dd4fcda57de2f2bd485ce905bc23dc6bee1c677c4336cd631e539e0f6"
+      url "https://github.com/TradersPost/traderspost-cli/releases/download/v0.2.0/tp_darwin_arm64.tar.gz"
+      sha256 "a0a86cc69cf03508e8968581cf7ac7fe41c508d0855ee918b8c80a4bc7f8af8e"
     else
-      url "https://github.com/TradersPost/traderspost-cli/releases/download/v0.1.0/tp_darwin_amd64.tar.gz"
-      sha256 "04c4f70ab5c562a7a6fbb305a61fe5bd3d89817a61e76df2be39e33e932f1243"
+      url "https://github.com/TradersPost/traderspost-cli/releases/download/v0.2.0/tp_darwin_amd64.tar.gz"
+      sha256 "cdb5751b8306567f606376c6b05b6dcee0c7164ac6a03cdb133dd00507a8ddb3"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/TradersPost/traderspost-cli/releases/download/v0.1.0/tp_linux_arm64.tar.gz"
-      sha256 "2c896a6245abcb01522128f46f8ef2ad6d880ab9fba69900116555ba863072f5"
+      url "https://github.com/TradersPost/traderspost-cli/releases/download/v0.2.0/tp_linux_arm64.tar.gz"
+      sha256 "5634d54a737ffcfb94d12272e74fd4f2409e2d870f2f82302fc3b85ab711cf9f"
     else
-      url "https://github.com/TradersPost/traderspost-cli/releases/download/v0.1.0/tp_linux_amd64.tar.gz"
-      sha256 "6c9fdb887029e7a66ba815ddbc821220e379e63100ee79aa42e6a0e405d94acf"
+      url "https://github.com/TradersPost/traderspost-cli/releases/download/v0.2.0/tp_linux_amd64.tar.gz"
+      sha256 "afb22d3a910e6a96c457202287c3a1da5e3aa5ae33318ac6024aa3267d96c9dc"
     end
   end
 
