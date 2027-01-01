@@ -22,7 +22,7 @@ jobs:
         os: [ubuntu-latest, macos-latest]
     steps:
       - uses: Homebrew/actions/setup-homebrew@main
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Use this checkout as the tap
         run: |
           mkdir -p "$(brew --repository)/Library/Taps/traderspost"
